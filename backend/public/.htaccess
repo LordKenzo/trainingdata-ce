@@ -1,0 +1,27 @@
+# Apache rewrite per Slim 4 — tutte le richieste vanno a index.php
+# Document root: ~/api/public/
+
+# Sicurezza: blocca accesso a file sensibili fuori dalla public/
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files "composer.*">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Versione PHP (alcuni hosting condivisi la scelgono così)
+# (decommentare se necessario in base alla configurazione del pannello)
+# AddType application/x-httpd-php83 .php
+
+Options -Indexes
+
+RewriteEngine On
+
+# Se il file o la directory esiste fisicamente, servi direttamente
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tutto il resto → index.php (Slim router)
+RewriteRule ^ index.php [QSA,L]

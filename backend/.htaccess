@@ -1,0 +1,8 @@
+# ============================================================
+# backend/.htaccess
+# L'accesso diretto è già bloccato dal root .htaccess con:
+#   RewriteRule ^backend(/.*)?$ - [F,NC,L]
+# Questo file non deve negare i rewrite interni di Apache
+# verso backend/public/index.php.
+# ============================================================
+

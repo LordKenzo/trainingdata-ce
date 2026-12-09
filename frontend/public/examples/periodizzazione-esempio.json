@@ -1,0 +1,652 @@
+{
+  "format": "trainingdata.periodization",
+  "version": 1,
+  "plan": {
+    "name": "Ipertrofia upper body – 12 settimane",
+    "start_date": "2026-10-12",
+    "goal": "Ipertrofia di upper back, dorsali e spalle",
+    "notes": "2 sedute/settimana: A in palestra, B al campo"
+  },
+  "districts": [
+    {
+      "key": "dorsali",
+      "label": "Dorsali + upper back"
+    },
+    {
+      "key": "spalle",
+      "label": "Spalle"
+    }
+  ],
+  "mesocycles": [
+    {
+      "name": "Accumulo I",
+      "type": "accumulo",
+      "goal": "Volume crescente sui distretti target",
+      "weeks": [
+        {
+          "reps": "12-15",
+          "rir": "3",
+          "rest_sec": [
+            60,
+            75
+          ],
+          "intensity_pct": 65,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 12,
+            "spalle": 6
+          }
+        },
+        {
+          "reps": "12-15",
+          "rir": "2",
+          "rest_sec": [
+            60,
+            75
+          ],
+          "intensity_pct": 67,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 14,
+            "spalle": 7
+          }
+        },
+        {
+          "reps": "12-15",
+          "rir": "1",
+          "rest_sec": [
+            60,
+            75
+          ],
+          "intensity_pct": 68,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 16,
+            "spalle": 8
+          }
+        },
+        {
+          "reps": "12-15",
+          "rir": "4",
+          "rest_sec": [
+            60,
+            90
+          ],
+          "intensity_pct": 60,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 8,
+            "spalle": 4
+          },
+          "type": "scarico",
+          "notes": "Settimana leggera: dimezza le serie"
+        }
+      ],
+      "sessions": [
+        {
+          "code": "A",
+          "name": "Palestra",
+          "location": "palestra",
+          "exercises": [
+            {
+              "name": "Lat machine presa prona",
+              "plane": "frontale",
+              "target": "Dorsali",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 3,
+              "reps": "12-15",
+              "weeks": {
+                "4": {
+                  "sets": 2
+                }
+              }
+            },
+            {
+              "name": "Rematore manubrio 1 braccio",
+              "plane": "sagittale",
+              "target": "Dorsali, romboidi",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 3,
+              "reps": "12-15",
+              "weeks": {
+                "4": {
+                  "sets": 2
+                }
+              }
+            },
+            {
+              "name": "Military press manubri",
+              "plane": "frontale",
+              "target": "Deltoide ant./med.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 3,
+              "reps": "12-15",
+              "load": "13 kg",
+              "weeks": {
+                "4": {
+                  "sets": 2
+                }
+              }
+            },
+            {
+              "name": "Alzate laterali ai cavi",
+              "plane": "frontale",
+              "target": "Deltoide medio",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Face pull",
+              "plane": "trasversale",
+              "target": "Deltoide post., cuffia",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Leg press",
+              "plane": "sagittale",
+              "target": "Arti inferiori",
+              "sets": 3,
+              "reps": "12-15",
+              "load": "70 kg"
+            }
+          ]
+        },
+        {
+          "code": "B",
+          "name": "Campo",
+          "location": "parco",
+          "notes": "Elastico, kettlebell, wall ball",
+          "exercises": [
+            {
+              "name": "Rematore con elastico",
+              "plane": "sagittale",
+              "target": "Upper back",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Kettlebell high pull",
+              "plane": "sagittale",
+              "target": "Trapezio, deltoidi",
+              "districts": [
+                "dorsali",
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Pull-apart elastico",
+              "plane": "trasversale",
+              "target": "Deltoide post.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "KB bottom-up press",
+              "plane": "frontale",
+              "target": "Spalla, stabilità",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Wall ball",
+              "plane": "sagittale",
+              "target": "Total body",
+              "sets": 2,
+              "reps": "15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Accumulo II",
+      "type": "accumulo",
+      "goal": "Frequenza 2x su dorsali e spalle",
+      "weeks": [
+        {
+          "reps": "10-12",
+          "rir": "3",
+          "rest_sec": [
+            60,
+            75
+          ],
+          "intensity_pct": 72,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 14,
+            "spalle": 7
+          }
+        },
+        {
+          "reps": "10-12",
+          "rir": "2",
+          "rest_sec": [
+            60,
+            75
+          ],
+          "intensity_pct": 74,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 16,
+            "spalle": 8
+          }
+        },
+        {
+          "reps": "10-12",
+          "rir": "1",
+          "rest_sec": [
+            60,
+            75
+          ],
+          "intensity_pct": 75,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 18,
+            "spalle": 9
+          }
+        },
+        {
+          "reps": "10-12",
+          "rir": "4",
+          "rest_sec": [
+            60,
+            90
+          ],
+          "intensity_pct": 62,
+          "energy_system": "Glicolitico anaerobico",
+          "tempo": "3-0-1-1",
+          "volume": {
+            "dorsali": 9,
+            "spalle": 4
+          },
+          "type": "scarico"
+        }
+      ],
+      "sessions": [
+        {
+          "code": "A",
+          "name": "Palestra",
+          "location": "palestra",
+          "exercises": [
+            {
+              "name": "Lat machine presa prona",
+              "plane": "frontale",
+              "target": "Dorsali",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 4,
+              "reps": "12-15",
+              "weeks": {
+                "8": {
+                  "sets": 2
+                }
+              }
+            },
+            {
+              "name": "Rematore manubrio 1 braccio",
+              "plane": "sagittale",
+              "target": "Dorsali, romboidi",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 4,
+              "reps": "12-15",
+              "weeks": {
+                "8": {
+                  "sets": 2
+                }
+              }
+            },
+            {
+              "name": "Military press manubri",
+              "plane": "frontale",
+              "target": "Deltoide ant./med.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 4,
+              "reps": "12-15",
+              "load": "13 kg",
+              "weeks": {
+                "8": {
+                  "sets": 2
+                }
+              }
+            },
+            {
+              "name": "Alzate laterali ai cavi",
+              "plane": "frontale",
+              "target": "Deltoide medio",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Face pull",
+              "plane": "trasversale",
+              "target": "Deltoide post., cuffia",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15",
+              "only_weeks": [
+                5,
+                6
+              ]
+            },
+            {
+              "name": "Reverse fly ai cavi",
+              "plane": "trasversale",
+              "target": "Deltoide post.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15",
+              "only_weeks": [
+                7,
+                8
+              ],
+              "notes": "Sostituisce il face pull nelle ultime due settimane del blocco"
+            },
+            {
+              "name": "Leg press",
+              "plane": "sagittale",
+              "target": "Arti inferiori",
+              "sets": 3,
+              "reps": "12-15",
+              "load": "70 kg"
+            }
+          ]
+        },
+        {
+          "code": "B",
+          "name": "Campo",
+          "location": "parco",
+          "notes": "Elastico, kettlebell, wall ball",
+          "exercises": [
+            {
+              "name": "Rematore con elastico",
+              "plane": "sagittale",
+              "target": "Upper back",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Kettlebell high pull",
+              "plane": "sagittale",
+              "target": "Trapezio, deltoidi",
+              "districts": [
+                "dorsali",
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Pull-apart elastico",
+              "plane": "trasversale",
+              "target": "Deltoide post.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "KB bottom-up press",
+              "plane": "frontale",
+              "target": "Spalla, stabilità",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Wall ball",
+              "plane": "sagittale",
+              "target": "Total body",
+              "sets": 2,
+              "reps": "15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intensificazione",
+      "type": "intensificazione",
+      "goal": "Carichi più alti per tensione meccanica e forza",
+      "weeks": [
+        {
+          "reps": "6-10",
+          "rir": "2",
+          "rest_sec": [
+            90,
+            120
+          ],
+          "intensity_pct": 80,
+          "energy_system": "Fosfageno / glicolitico",
+          "tempo": "2-0-1-1",
+          "volume": {
+            "dorsali": 12,
+            "spalle": 6
+          }
+        },
+        {
+          "reps": "6-10",
+          "rir": "2",
+          "rest_sec": [
+            90,
+            120
+          ],
+          "intensity_pct": 82,
+          "energy_system": "Fosfageno / glicolitico",
+          "tempo": "2-0-1-1",
+          "volume": {
+            "dorsali": 12,
+            "spalle": 6
+          }
+        },
+        {
+          "reps": "6-8",
+          "rir": "1",
+          "rest_sec": [
+            120,
+            150
+          ],
+          "intensity_pct": 85,
+          "energy_system": "Fosfageno / glicolitico",
+          "tempo": "2-0-1-1",
+          "volume": {
+            "dorsali": 10,
+            "spalle": 5
+          }
+        },
+        {
+          "reps": "5",
+          "rir": "0",
+          "rest_sec": [
+            150,
+            180
+          ],
+          "intensity_pct": 85,
+          "energy_system": "Fosfageno / glicolitico",
+          "tempo": "controllato",
+          "volume": {
+            "dorsali": 6,
+            "spalle": 3
+          },
+          "type": "test",
+          "notes": "Test 5RM su lat machine e military press"
+        }
+      ],
+      "sessions": [
+        {
+          "code": "A",
+          "name": "Palestra",
+          "location": "palestra",
+          "exercises": [
+            {
+              "name": "Lat machine presa prona",
+              "plane": "frontale",
+              "target": "Dorsali",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 4,
+              "reps": "6-8",
+              "rest_sec": 120,
+              "weeks": {
+                "12": {
+                  "sets": 2,
+                  "reps": "test 5RM"
+                }
+              }
+            },
+            {
+              "name": "Rematore manubrio 1 braccio",
+              "plane": "sagittale",
+              "target": "Dorsali, romboidi",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 4,
+              "reps": "8-10",
+              "rest_sec": 120
+            },
+            {
+              "name": "Military press manubri",
+              "plane": "frontale",
+              "target": "Deltoide ant./med.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 4,
+              "reps": "6-8",
+              "rest_sec": 120,
+              "weeks": {
+                "12": {
+                  "sets": 2,
+                  "reps": "test 5RM"
+                }
+              }
+            },
+            {
+              "name": "Alzate laterali ai cavi",
+              "plane": "frontale",
+              "target": "Deltoide medio",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Leg press",
+              "plane": "sagittale",
+              "target": "Arti inferiori",
+              "sets": 3,
+              "reps": "8-10"
+            }
+          ]
+        },
+        {
+          "code": "B",
+          "name": "Campo",
+          "location": "parco",
+          "notes": "Elastico, kettlebell, wall ball",
+          "exercises": [
+            {
+              "name": "Rematore con elastico",
+              "plane": "sagittale",
+              "target": "Upper back",
+              "districts": [
+                "dorsali"
+              ],
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Kettlebell high pull",
+              "plane": "sagittale",
+              "target": "Trapezio, deltoidi",
+              "districts": [
+                "dorsali",
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Pull-apart elastico",
+              "plane": "trasversale",
+              "target": "Deltoide post.",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "KB bottom-up press",
+              "plane": "frontale",
+              "target": "Spalla, stabilità",
+              "districts": [
+                "spalle"
+              ],
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Wall ball",
+              "plane": "sagittale",
+              "target": "Total body",
+              "sets": 2,
+              "reps": "10-12"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

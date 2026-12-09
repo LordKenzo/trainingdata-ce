@@ -1,0 +1,54 @@
+# ============================================================
+# Root .htaccess — hosting Apache (frontend e backend sullo stesso dominio)
+#
+# Strategia path-based (frontend + backend sullo stesso dominio):
+#   /api/*   → backend/public/index.php (Slim 4)
+#   /*       → index.html (React SPA)
+#
+# La cartella backend/ è bloccata all'accesso diretto HTTP.
+# ============================================================
+
+Options -Indexes
+RewriteEngine On
+
+# ── Passa Authorization header a PHP (Apache lo strip di default) ──
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# ── Blocca accesso diretto alla cartella backend/ ──────────
+RewriteRule ^backend(/.*)?$ - [F,NC,L]
+
+# ── /api/* → Slim 4 ────────────────────────────────────────
+# Tutte le richieste che iniziano con /api/ vengono inoltrate
+# internamente a backend/public/index.php mantenendo REQUEST_URI
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^(.*)$ backend/public/index.php [QSA,L]
+
+# ── React SPA ───────────────────────────────────────────────
+# Se il file o la directory esiste fisicamente, servi direttamente
+# (asset Vite: JS, CSS, immagini, ecc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Tutto il resto → index.html (React Router gestisce il routing)
+RewriteRule ^ index.html [L]
+
+# ── Cache headers ───────────────────────────────────────────
+# index.html: mai in cache (il proxy altrimenti serve
+# la vecchia versione che referenzia asset con hash diverso)
+<Files "index.html">
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
+  Header set Pragma "no-cache"
+  Header set Expires "0"
+</Files>
+
+# version.json: build corrente, letta dalle schede aperte per ricaricarsi dopo un deploy
+<Files "version.json">
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
+</Files>
+
+# Asset Vite (nomi fissi, senza hash): no-cache per forzare rivalidazione via ETag
+<FilesMatch "\.(js|css)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
