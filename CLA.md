@@ -1,29 +1,30 @@
 # Contributor License Agreement (CLA)
 
-> Bozza: va rivista da un legale prima della pubblicazione.
+> Draft: it must be reviewed by a lawyer before publication.
 
-Questo accordo riguarda i contributi (codice, documentazione, traduzioni, grafica)
-che invii al progetto TrainingData (il "Progetto") tramite pull request, patch o
-altro mezzo.
+This agreement covers the contributions (code, documentation, translations,
+graphics) that you submit to the TrainingData project (the "Project") through
+pull requests, patches or any other means.
 
-1. **Titolarità.** Mantieni il diritto d'autore sui tuoi contributi.
+1. **Ownership.** You keep the copyright on your contributions.
 
-2. **Licenza al Progetto.** Concedi al titolare del Progetto una licenza mondiale,
-   perpetua, gratuita, non esclusiva e irrevocabile di usare, riprodurre, modificare,
-   distribuire, concedere in sublicenza e rilicenziare i tuoi contributi, anche con
-   licenze diverse dalla GNU AGPL (ad esempio nelle app mobili distribuite con licenza
-   proprietaria).
+2. **License to the Project.** You grant the owner of the Project a worldwide,
+   perpetual, royalty-free, non-exclusive and irrevocable license to use, reproduce,
+   modify, distribute, sublicense and relicense your contributions, including under
+   licenses other than the GNU AGPL (for example in the mobile apps distributed
+   under a proprietary license).
 
-3. **Licenza sui brevetti.** Se il tuo contributo è coperto da brevetti di cui sei
-   titolare, concedi una licenza gratuita e irrevocabile per usarli con il Progetto.
+3. **Patent license.** If your contribution is covered by patents you own, you grant
+   a royalty-free and irrevocable license to use them with the Project.
 
-4. **AGPL garantita.** Ogni versione del Progetto pubblicata con licenza GNU AGPL
-   resta disponibile con quella licenza.
+4. **AGPL guaranteed.** Every version of the Project published under the GNU AGPL
+   remains available under that license.
 
-5. **Garanzie.** Dichiari che il contributo è opera tua (o che hai il diritto di
-   inviarlo) e che, se lo hai realizzato per un datore di lavoro, hai il suo permesso.
+5. **Warranties.** You declare that the contribution is your own work (or that you
+   have the right to submit it) and that, if you made it for an employer, you have
+   their permission.
 
-6. **Nessun obbligo.** Il Progetto non è obbligato a usare i tuoi contributi. I
-   contributi sono forniti "così come sono", senza garanzie.
+6. **No obligation.** The Project is not obliged to use your contributions.
+   Contributions are provided "as is", without warranties.
 
-Accetti scrivendo nella pull request: *"Ho letto e accetto il CLA di TrainingData."*
+You accept by writing in the pull request: *"I have read and accept the TrainingData CLA."*

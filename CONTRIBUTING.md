@@ -1,31 +1,31 @@
-# Contribuire a TrainingData
+# Contributing to TrainingData
 
-Grazie per l'interesse! Bug, idee e pull request sono benvenuti.
+Thanks for your interest! Bugs, ideas and pull requests are welcome.
 
-## Prima di iniziare
+## Before you start
 
-- **Bug**: apri una issue con i passi per riprodurlo, cosa ti aspettavi e cosa è successo
-- **Nuove funzioni**: apri prima una issue per parlarne, così non lavori su qualcosa che non verrà accettato
-- **Vulnerabilità**: non aprire issue pubbliche, segui [SECURITY.md](SECURITY.md)
+- **Bugs**: open an issue with the steps to reproduce, what you expected and what happened
+- **New features**: open an issue first to discuss it, so you don't work on something that won't be accepted
+- **Vulnerabilities**: do not open public issues, follow [SECURITY.md](SECURITY.md)
 
-## Pull request
+## Pull requests
 
-1. Parti da `main` e tieni la PR piccola e su un solo argomento
-2. Il frontend deve passare `npm run build` (typecheck + controllo dei colori legacy)
-3. I file PHP devono passare `php -l`
-4. Modifiche allo schema: una migration **idempotente** in `backend/scripts/`
-   (parti da `_template-migration.sql`) e aggiorna anche `backend/data/schema.sql`
-5. Interfaccia: usa i token di colore (`bg-surface`, `text-fg`, …) e i componenti in
-   `frontend/src/components/ui`; le pagine devono funzionare in tema chiaro e scuro
-6. Testi dell'interfaccia in `frontend/src/i18n/locales/it.json` **ed** `en.json`
+1. Start from `main` and keep the PR small and focused on a single topic
+2. The frontend must pass `npm run build` (typecheck + legacy colors check)
+3. PHP files must pass `php -l`
+4. Schema changes: an **idempotent** migration in `backend/scripts/`
+   (start from `_template-migration.sql`) and update `backend/data/schema.sql` as well
+5. UI: use the color tokens (`bg-surface`, `text-fg`, …) and the components in
+   `frontend/src/components/ui`; pages must work in both light and dark themes
+6. UI texts go in `frontend/src/i18n/locales/it.json` **and** `en.json`
 
 ## CLA
 
-Per unire una PR serve accettare il [Contributor License Agreement](CLA.md): basta
-scrivere nella descrizione della PR
+To merge a PR you must accept the [Contributor License Agreement](CLA.md): just
+write in the PR description
 
-> Ho letto e accetto il CLA di TrainingData.
+> I have read and accept the TrainingData CLA.
 
-Il CLA serve perché le app mobili di TrainingData sono distribuite con un'altra
-licenza: senza, il codice dei contributi non potrebbe essere usato anche lì. Il
-codice resta comunque disponibile con licenza AGPL in questo repository.
+The CLA is needed because the TrainingData mobile apps are distributed under a
+different license: without it, the contributed code could not be used there as
+well. The code remains available under the AGPL license in this repository.

@@ -1,15 +1,15 @@
-# Sicurezza
+# Security
 
-Se trovi una vulnerabilità **non aprire una issue pubblica**. Usa la funzione
-*Report a vulnerability* (GitHub Security Advisories) di questo repository.
-Rispondiamo entro 7 giorni.
+If you find a vulnerability, **do not open a public issue**. Use the
+*Report a vulnerability* feature (GitHub Security Advisories) of this repository.
+We reply within 7 days.
 
-Indica la versione (visibile nella schermata di accesso), i passi per riprodurre
-il problema e l'impatto.
+Please include the version (shown on the sign-in screen), the steps to reproduce
+the problem and its impact.
 
-## Consigli per chi installa
+## Advice for people who install it
 
-- Usa HTTPS e segreti robusti (`JWT_SECRET`, `ENCRYPTION_KEY`: `openssl rand -base64 32`)
-- Conserva `ENCRYPTION_KEY` in un posto sicuro: senza, i dati sanitari cifrati non si recuperano
-- Tieni `APP_DEBUG=false` in produzione
-- Fai backup regolari dei due database e della cartella `backend/storage/photos`
+- Use HTTPS and strong secrets (`JWT_SECRET`, `ENCRYPTION_KEY`: `openssl rand -base64 32`)
+- Keep `ENCRYPTION_KEY` in a safe place: without it, the encrypted health data cannot be recovered
+- Keep `APP_DEBUG=false` in production
+- Back up both databases and the `backend/storage/photos` folder regularly
