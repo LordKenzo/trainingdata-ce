@@ -34,6 +34,8 @@ export interface DashboardSummary {
     topClient: { name: string; sessions: number } | null;
     topExercises: { name: string; count: number }[];
   };
+  weekly: { label: string; done: number; scheduled: number }[];
+  clientDistribution: { name: string; value: number }[];
   today: string;
 }
 

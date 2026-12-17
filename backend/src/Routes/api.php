@@ -531,6 +531,47 @@ return function (App $app): void {
                 ->limit(5)
                 ->get();
 
+            // Distribuzione clienti (30gg) — top 5 + "Altri"
+            $clientDistRows = Capsule::table('sessions')
+                ->join('clients', 'sessions.client_id', '=', 'clients.id')
+                ->where('clients.trainer_id', $trainerId)
+                ->where('sessions.status', 'effettuata')
+                ->where('sessions.date', '>=', $last30)
+                ->select('clients.name', Capsule::raw('COUNT(*) as count'))
+                ->groupBy('clients.id', 'clients.name')
+                ->orderByDesc('count')
+                ->get();
+            $top5 = $clientDistRows->slice(0, 5)->values();
+            $rest = $clientDistRows->slice(5)->sum('count');
+            $clientDistribution = $top5->map(fn($r) => ['name' => $r->name, 'value' => (int)$r->count])->toArray();
+            if ($rest > 0) {
+                $clientDistribution[] = ['name' => 'Altri', 'value' => (int)$rest];
+            }
+
+            // Weekly trend (8 settimane)
+            $weekStart = $now->modify('monday this week')->modify('-7 weeks');
+            $sessionsForWeeks = Session::whereHas('client', fn($q) => $q->where('trainer_id', $trainerId))
+                ->where('date', '>=', $weekStart->format('Y-m-d'))
+                ->get(['date', 'status']);
+            $weekly = [];
+            for ($i = 0; $i < 8; $i++) {
+                $ws = $weekStart->modify("+{$i} weeks");
+                $we = $ws->modify('+7 days');
+                $done = 0; $scheduled = 0;
+                foreach ($sessionsForWeeks as $sw) {
+                    $d = $sw->date->format('Y-m-d');
+                    if ($d >= $ws->format('Y-m-d') && $d < $we->format('Y-m-d')) {
+                        if ($sw->status === 'effettuata') $done++;
+                        elseif ($sw->status === 'da_effettuare') $scheduled++;
+                    }
+                }
+                $weekly[] = [
+                    'label' => $ws->format('j/n'),
+                    'done' => $done,
+                    'scheduled' => $scheduled,
+                ];
+            }
+
             return json($res, ['data' => [
                 'kpi' => [
                     'activeClients' => $activeClients,
@@ -540,6 +581,8 @@ return function (App $app): void {
                         : null,
                     'topExercises' => $topExercises->map(fn($r) => ['name' => $r->name, 'count' => (int)$r->count])->toArray(),
                 ],
+                'weekly' => $weekly,
+                'clientDistribution' => $clientDistribution,
                 'today' => $today,
             ]]);
         });

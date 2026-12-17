@@ -451,7 +451,16 @@
     "kpi_top_client_hint": "{{n}} sessions / 30d",
     "kpi_top_exercise": "Top exercise",
     "kpi_top_exercise_hint": "{{n}} uses / 30d",
-    "kpi_no_data": "No data"
+    "kpi_no_data": "No data",
+    "chart_appts_title": "Sessions per week",
+    "chart_appts_period": "last 8 weeks",
+    "chart_clients_title": "Client distribution",
+    "chart_clients_empty": "No sessions in the last 30 days",
+    "chart_exercises_title": "Top exercises",
+    "chart_exercises_period": "last 30 days",
+    "chart_done": "Completed",
+    "chart_scheduled": "Scheduled",
+    "chart_uses": "Uses"
   },
   "settings": {
     "theme_title": "Appearance",

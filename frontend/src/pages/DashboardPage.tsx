@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'react';
+import { useChartTheme } from '../components/charts/chartTheme';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Users, Dumbbell, TrendingUp, Plus,
   CalendarDays, AlertCircle, Loader2, Search, Sun, Moon,
 } from 'lucide-react';
+import {
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
+  PieChart, Pie, Cell, Legend,
+} from 'recharts';
 import { useTranslation } from 'react-i18next';
 import { useDashboardSummary, useClients, type DashboardSummary } from '../api/queries';
 import { useAuth } from '../hooks/useAuth';
@@ -25,6 +30,7 @@ export default function DashboardPage() {
       {summaryQ.data && (
         <>
           <KPIGrid kpi={summaryQ.data.kpi} />
+          <ChartsSection summary={summaryQ.data} />
         </>
       )}
 
@@ -198,6 +204,84 @@ function KPICard({ icon, label, value, hint, tone }: {
       <div className="mt-1 text-xs text-fg-muted">{hint}</div>
     </div>
   );
+}
+
+// ---------- CHARTS ----------
+function ChartsSection({ summary }: { summary: DashboardSummary }) {
+  const ct = useChartTheme();
+  const { t } = useTranslation();
+  return (
+    <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="card p-5 lg:col-span-2">
+        <div className="flex items-center gap-2 mb-4">
+          <TrendingUp size={18} className="text-orange" />
+          <h2 className="text-lg font-semibold tracking-[-0.02em] text-fg">{t('dashboard.chart_appts_title')}</h2>
+          <span className="ml-auto text-xs text-fg-muted">{t('dashboard.chart_appts_period')}</span>
+        </div>
+        <div style={{ width: '100%', height: 240 }}>
+          <ResponsiveContainer minWidth={0} minHeight={0}>
+            <BarChart data={summary.weekly} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} />
+              <XAxis dataKey="label" tick={ct.tick} stroke={ct.axis} />
+              <YAxis allowDecimals={false} tick={ct.tick} stroke={ct.axis} />
+              <Tooltip contentStyle={{ ...ct.tooltip.contentStyle, fontSize: 12 }} />
+              <Bar dataKey="done" name={t('dashboard.chart_done')} fill={ct.brand} radius={[4, 4, 0, 0]} />
+              <Bar dataKey="scheduled" name={t('dashboard.chart_scheduled')} fill={ct.brandSoft} radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="card p-5">
+        <div className="flex items-center gap-2 mb-4">
+          <Users size={18} className="text-orange" />
+          <h2 className="text-lg font-semibold tracking-[-0.02em] text-fg">{t('dashboard.chart_clients_title')}</h2>
+        </div>
+        {summary.clientDistribution.length === 0 ? (
+          <EmptyState text={t('dashboard.chart_clients_empty')} />
+        ) : (
+          <div style={{ width: '100%', height: 240 }}>
+            <ResponsiveContainer minWidth={0} minHeight={0}>
+              <PieChart>
+                <Pie stroke={ct.surface} data={summary.clientDistribution} dataKey="value" nameKey="name" innerRadius={45} outerRadius={75} paddingAngle={2}>
+                  {summary.clientDistribution.map((_, i) => (
+                    <Cell key={i} fill={ct.series[i % ct.series.length]} />
+                  ))}
+                </Pie>
+                <Tooltip contentStyle={{ ...ct.tooltip.contentStyle, fontSize: 12 }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} iconSize={8} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </div>
+
+      {summary.kpi.topExercises.length > 0 && (
+        <div className="card p-5 lg:col-span-3">
+          <div className="flex items-center gap-2 mb-4">
+            <Dumbbell size={18} className="text-orange" />
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-fg">{t('dashboard.chart_exercises_title')}</h2>
+            <span className="ml-auto text-xs text-fg-muted">{t('dashboard.chart_exercises_period')}</span>
+          </div>
+          <div style={{ width: '100%', height: 200 }}>
+            <ResponsiveContainer minWidth={0} minHeight={0}>
+              <BarChart data={summary.kpi.topExercises} layout="vertical" margin={{ top: 5, right: 20, left: 10, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={ct.grid} horizontal={false} />
+                <XAxis type="number" allowDecimals={false} tick={ct.tick} stroke={ct.axis} />
+                <YAxis type="category" dataKey="name" tick={{ ...ct.tick, fontSize: 12 }} stroke={ct.axis} width={100} />
+                <Tooltip contentStyle={{ ...ct.tooltip.contentStyle, fontSize: 12 }} />
+                <Bar dataKey="count" name={t('dashboard.chart_uses')} fill={ct.brand} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function EmptyState({ text }: { text: string }) {
+  return <div className="py-8 text-center text-sm italic text-fg-muted">{text}</div>;
 }
 
 function LoadingBanner() {

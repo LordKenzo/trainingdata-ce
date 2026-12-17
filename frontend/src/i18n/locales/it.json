@@ -451,7 +451,16 @@
     "kpi_top_client_hint": "{{n}} sedute / 30gg",
     "kpi_top_exercise": "Top esercizio",
     "kpi_top_exercise_hint": "{{n}} utilizzi / 30gg",
-    "kpi_no_data": "Nessun dato"
+    "kpi_no_data": "Nessun dato",
+    "chart_appts_title": "Sedute per settimana",
+    "chart_appts_period": "ultime 8 settimane",
+    "chart_clients_title": "Distribuzione clienti",
+    "chart_clients_empty": "Nessuna seduta negli ultimi 30gg",
+    "chart_exercises_title": "Esercizi più usati",
+    "chart_exercises_period": "ultimi 30 giorni",
+    "chart_done": "Fatte",
+    "chart_scheduled": "In programma",
+    "chart_uses": "Utilizzi"
   },
   "settings": {
     "theme_title": "Aspetto",
